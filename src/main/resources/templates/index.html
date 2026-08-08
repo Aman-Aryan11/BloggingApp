@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog Posts</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+        }
+
+        .page {
+            width: min(84%, 1710px);
+            margin: 45px auto 0;
+        }
+
+        h1 {
+            margin: 0;
+            text-align: center;
+            font-size: 52px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .new-post-row {
+            display: flex;
+            justify-content: flex-end;
+            margin: 38px 0 25px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 58px;
+            border: 0;
+            border-radius: 7px;
+            padding: 0 28px;
+            color: #ffffff;
+            font: inherit;
+            font-size: 23px;
+            line-height: 1;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .22);
+            transition: filter .15s ease, transform .15s ease;
+        }
+
+        .button:hover {
+            filter: brightness(.92);
+        }
+
+        .button:active {
+            transform: translateY(1px);
+        }
+
+        .new-post {
+            background: #078756;
+        }
+
+        .post-actions {
+            border: 1px solid #d0d4d7;
+            border-radius: 9px;
+            padding: 28px 25px 26px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .16);
+        }
+
+        .post-actions h2 {
+            margin: 0 0 14px;
+            font-size: 31px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .action-form {
+            display: flex;
+            gap: 13px;
+            max-width: 1110px;
+        }
+
+        input {
+            width: 545px;
+            height: 58px;
+            border: 1px solid #d1d5d8;
+            border-radius: 8px;
+            padding: 0 18px;
+            color: #242a2e;
+            font: inherit;
+            font-size: 23px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #1677ee;
+            box-shadow: 0 0 0 3px rgba(22, 119, 238, .16);
+        }
+
+        .edit-post {
+            min-width: 267px;
+            background: #0877f1;
+        }
+
+        .delete-post {
+            min-width: 268px;
+            background: #dc2d43;
+        }
+
+        /* =========================
+           POSTS TABLE
+           ========================= */
+
+        .posts-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 36px;
+
+            /* Allows the browser to size columns according
+               to their content and available space */
+            table-layout: auto;
+
+            font-size: 24px;
+        }
+
+        .posts-table th,
+        .posts-table td {
+            border: 1px solid #d9dcde;
+            padding: 16px 13px;
+            text-align: left;
+            vertical-align: top;
+
+            /* Prevent long text from escaping the cell */
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .posts-table th {
+            background: #252a2e;
+            color: #ffffff;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .posts-table tbody tr:nth-child(odd) {
+            background: #f1f1f1;
+        }
+
+        /* ID column */
+        .posts-table th:nth-child(1),
+        .posts-table td:nth-child(1) {
+            width: 8%;
+            white-space: nowrap;
+        }
+
+        /* Title column */
+        .posts-table th:nth-child(2),
+        .posts-table td:nth-child(2) {
+            width: 22%;
+        }
+
+        /* Author column */
+        .posts-table th:nth-child(3),
+        .posts-table td:nth-child(3) {
+            width: 15%;
+        }
+
+        /* Content column */
+        .posts-table th:nth-child(4),
+        .posts-table td:nth-child(4) {
+            width: 55%;
+        }
+
+
+        /* =========================
+           RESPONSIVE DESIGN
+           ========================= */
+
+        @media (max-width: 800px) {
+
+            .page {
+                width: min(92%, 1710px);
+                margin-top: 28px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .new-post-row {
+                margin: 25px 0 20px;
+            }
+
+            .post-actions {
+                padding: 20px;
+            }
+
+            .post-actions h2 {
+                font-size: 25px;
+            }
+
+            .action-form {
+                flex-direction: column;
+            }
+
+            input,
+            .button,
+            .edit-post,
+            .delete-post {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .posts-table {
+                font-size: 16px;
+                table-layout: auto;
+            }
+
+            .posts-table th {
+                font-size: 17px;
+            }
+
+            .posts-table th,
+            .posts-table td {
+                padding: 12px 9px;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+            }
+
+            /* Smaller ID column on mobile */
+            .posts-table th:nth-child(1),
+            .posts-table td:nth-child(1) {
+                width: 10%;
+            }
+
+            /* Let content take more space on mobile */
+            .posts-table th:nth-child(2),
+            .posts-table td:nth-child(2) {
+                width: 25%;
+            }
+
+            .posts-table th:nth-child(3),
+            .posts-table td:nth-child(3) {
+                width: 20%;
+            }
+
+            .posts-table th:nth-child(4),
+            .posts-table td:nth-child(4) {
+                width: 45%;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+    <h1>Blog Posts</h1>
+
+
+    <!-- =========================
+         NEW POST
+         ========================= -->
+
+    <div class="new-post-row">
+
+        <a class="button new-post" href="/new">
+            + New Post
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         EDIT / DELETE POST
+         ========================= -->
+
+    <section class="post-actions" aria-labelledby="post-actions-heading">
+
+        <h2 id="post-actions-heading">
+            Update or Delete a Post by ID
+        </h2>
+
+        <div class="action-form" aria-label="Post actions">
+
+            <input
+                    id="post-id"
+                    name="id"
+                    type="number"
+                    min="1"
+                    placeholder="Enter Post ID"
+                    aria-label="Post ID"
+                    required
+            >
+
+            <button
+                    class="button edit-post"
+                    id="edit-post-button"
+                    type="button"
+                    onclick="editPost()">
+                Edit Post
+            </button>
+
+            <button
+                    class="button delete-post"
+                    id="delete-post-button"
+                    type="button"
+                    onclick="deletePost()">
+                Delete Post
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         POSTS TABLE
+         ========================= -->
+
+    <table class="posts-table">
+
+        <thead>
+
+        <tr>
+
+            <th scope="col">
+                ID
+            </th>
+
+            <th scope="col">
+                Title
+            </th>
+
+            <th scope="col">
+                Author
+            </th>
+
+            <th scope="col">
+                Content
+            </th>
+
+        </tr>
+
+        </thead>
+
+
+        <tbody>
+
+        <tr th:each="post : ${Posts}">
+
+            <td th:text="${post.id}">
+            </td>
+
+            <td th:text="${post.title}">
+            </td>
+
+            <td th:text="${post.author}">
+            </td>
+
+            <td th:text="${post.content}">
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</main>
+
+
+<script>
+
+    // =========================
+    // EDIT POST
+    // =========================
+
+    function editPost() {
+
+        const id = document.getElementById("post-id").value;
+
+        if (!id) {
+
+            alert("Please Enter a valid Post ID");
+
+            return;
+        }
+
+        window.location.href = "/edit/" + id;
+    }
+
+
+    // =========================
+    // DELETE POST
+    // =========================
+
+    function deletePost() {
+
+        const id = document.getElementById("post-id").value;
+
+        if (!id) {
+
+            alert("Please Enter a valid Post ID");
+
+            return;
+        }
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this post?"
+        );
+
+        if (confirmed) {
+
+            window.location.href = "/delete/" + id;
+        }
+    }
+
+</script>
+
+</body>
+
+</html>

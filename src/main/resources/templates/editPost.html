@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Blog Post</title>
+    <style>
+        :root {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #242a2e;
+            background: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+        }
+
+        .page {
+            width: min(84%, 1715px);
+            margin: 46px auto 0;
+        }
+
+        h1 {
+            margin: 0 0 36px;
+            text-align: center;
+            font-size: 52px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .post-form {
+            border: 1px solid #d0d4d7;
+            border-radius: 9px;
+            padding: 43px 36px 36px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .16);
+        }
+
+        .field {
+            display: block;
+            margin-bottom: 27px;
+            font-size: 24px;
+            line-height: 1.25;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        input,
+        textarea {
+            display: block;
+            width: 100%;
+            border: 1px solid #d1d5d8;
+            border-radius: 8px;
+            padding: 0 18px;
+            color: #242a2e;
+            font: inherit;
+            font-size: 23px;
+            outline: none;
+        }
+
+        input { height: 58px; }
+
+        textarea {
+            min-height: 244px;
+            padding-top: 15px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #1677ee;
+            box-shadow: 0 0 0 3px rgba(22, 119, 238, .16);
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 59px;
+            border: 0;
+            border-radius: 8px;
+            padding: 0 21px;
+            color: #ffffff;
+            font: inherit;
+            font-size: 23px;
+            line-height: 1;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .22);
+            transition: filter .15s ease, transform .15s ease;
+        }
+
+        .button:hover { filter: brightness(.92); }
+        .button:active { transform: translateY(1px); }
+
+        .cancel { background: #6d7780; }
+        .update { background: #078756; }
+
+        @media (max-width: 800px) {
+            .page { width: min(92%, 1715px); margin-top: 28px; }
+            h1 { margin-bottom: 25px; font-size: 36px; }
+            .post-form { padding: 25px 20px; }
+            .field { margin-bottom: 20px; font-size: 20px; }
+            input, textarea { font-size: 18px; }
+            textarea { min-height: 190px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <h1>Edit Blog Post</h1>
+
+        <form class="post-form" th:action="@{/update}" th:object="${Posts}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label class="field" for="title">
+                <span class="field-label">Title</span>
+                <input id="title" type="text" placeholder="Enter post title" th:field="*{title}" required>
+            </label>
+
+            <label class="field" for="author">
+                <span class="field-label">Author</span>
+                <input id="author" type="text" placeholder="Enter author name" th:field="*{author}" required>
+            </label>
+
+            <label class="field" for="content">
+                <span class="field-label">Content</span>
+                <textarea id="content" placeholder="Write your post content here..." th:field="*{content}" required></textarea>
+            </label>
+
+            <div class="form-actions">
+                <a class="button cancel" href="/">Cancel</a>
+                <button class="button update" type="submit">Update Post</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
